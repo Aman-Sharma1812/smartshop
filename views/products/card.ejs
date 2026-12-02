@@ -1,0 +1,8 @@
+<article class="product-card"><a class="product-image" href="/products/<%= p._id %>"><img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy"><span class="image-arrow">↗</span></a>
+  <div class="product-info"><span class="product-category"><%= p.category %></span><a href="/products/<%= p._id %>">
+      <h3><%= p.name %></h3>
+    </a>
+    <div class="price-row"><strong>₹<%= p.price.toLocaleString("en-IN") %></strong><% if (p.compareAtPrice > p.price) { %><del>₹<%= p.compareAtPrice.toLocaleString("en-IN") %></del><% } %></div>
+    <form action="/cart/add/<%= p._id %>" method="POST"><button class="add-button" <%= p.stock < 1 ? "disabled" : "" %>><%= p.stock < 1 ? "Out of stock" : "Add to cart +" %></button></form>
+  </div>
+</article>

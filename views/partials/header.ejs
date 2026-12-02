@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartShop — thoughtful finds, delivered simply.">
+  <title><%= title || "SmartShop" %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/">smart<span>shop.</span></a>
+    <form class="nav-search" action="/products" method="GET"><input name="q" placeholder="Search products..." value="<%= typeof filters !== 'undefined' ? filters.q : '' %>"><button aria-label="Search">⌕</button></form>
+    <nav>
+      <a href="/products">Shop</a><a href="/cart">Cart <span class="count"><%= cartCount || 0 %></span></a>
+      <% if (currentUser) { %>
+        <a href="/orders">Orders</a><a href="/auth/profile">Account</a>
+        <% if (currentUser.role === "admin") { %><a href="/admin">Admin</a><% } %>
+        <form class="inline-form" action="/auth/logout" method="POST"><button class="nav-link">Sign out</button></form>
+      <% } else { %><a href="/auth/login">Sign in</a><a class="nav-cta" href="/auth/register">Join now</a><% } %>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+<main>
+<% if (success) { %><div class="container"><div class="alert success"><%= success %></div></div><% } %>
+<% if (error) { %><div class="container"><div class="alert error"><%= error %></div></div><% } %>
