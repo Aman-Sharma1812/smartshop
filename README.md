@@ -34,7 +34,7 @@ A full-stack e-commerce starter built with **EJS, CSS, JavaScript, Node.js, Expr
    ```bash
    npm run dev
    ```
-7. Open http://localhost:5000
+7. visit: https://smartshop-w0cm.onrender.com/
 
 ## Admin
 Sign in using the configured admin credentials, then open `/admin`. Add products and manage orders there.
