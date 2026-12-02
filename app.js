@@ -59,9 +59,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/smartshop")
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     console.log("MongoDB connected");
+    console.log("MongoDB URI", process.env.MONGODB_URI)
     app.listen(PORT, () => console.log(`SmartShop running at http://localhost:${PORT}`));
   })
   .catch(err => {
